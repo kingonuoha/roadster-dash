@@ -22,3 +22,6 @@ Thumbs.db
 # Build & Deploy Outputs
 dist/
 .vercel
+
+# Runtime Auth & Story Account Storage
+server-data/

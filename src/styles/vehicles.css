@@ -1,0 +1,819 @@
+/* ============================================================
+   TESLA-DASH: VEHICLE DOCK, GARAGE PICKER & BLUEPRINT MODAL
+   ============================================================ */
+
+.vehicle-selector-panel {
+  margin: 0;
+  background: linear-gradient(155deg, rgba(14, 19, 30, 0.88) 0%, rgba(8, 11, 18, 0.84) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.26);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  padding: 6px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
+}
+
+.vehicle-dock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.veh-card-wrap {
+  position: relative;
+  min-width: 0;
+  display: flex;
+}
+
+.veh-card {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 50% 42%, rgba(28, 38, 56, 0.72), rgba(7, 10, 16, 0.96));
+  color: rgba(244, 244, 242, 0.84);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.garage-vehicles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+
+.gar-veh-card {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: radial-gradient(circle at 50% 42%, rgba(28, 38, 56, 0.72), rgba(7, 10, 16, 0.96));
+  color: rgba(244, 244, 242, 0.84);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.veh-card img,
+.gar-veh-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+  pointer-events: none;
+  filter: brightness(0.88) saturate(0.95);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+}
+
+.veh-card:hover,
+.gar-veh-card:hover {
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
+}
+
+.veh-card:hover img,
+.gar-veh-card:hover img,
+.veh-card.on img,
+.gar-veh-card.on img {
+  filter: brightness(1.06) saturate(1.1);
+  transform: scale(1.04);
+}
+
+.veh-card.on,
+.gar-veh-card.on {
+  border-color: #00f0ff;
+  box-shadow:
+    0 0 14px rgba(0, 240, 255, 0.42),
+    0 0 0 1px rgba(255, 51, 68, 0.45),
+    inset 0 0 10px rgba(0, 240, 255, 0.14);
+  color: #ffffff;
+}
+
+.veh-card.on::after,
+.gar-veh-card.on::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff3344, #00f0ff);
+  z-index: 3;
+}
+
+.veh-card:focus-visible,
+.gar-veh-card:focus-visible,
+.veh-specs-badge:focus-visible,
+.veh-modal-tab:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.veh-card-name {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 12px 4px 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 14, 0) 0%,
+    rgba(6, 9, 14, 0.8) 56%,
+    rgba(6, 9, 14, 0.96) 100%
+  );
+  font-family: var(--font-head, "Chakra Petch", sans-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.veh-card-tier {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 3;
+  padding: 1.5px 5px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(244, 244, 242, 0.85);
+  background: rgba(6, 10, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+  pointer-events: none;
+}
+
+.veh-card.on .veh-card-tier {
+  color: #06101a;
+  background: #00f0ff;
+  border-color: #00f0ff;
+}
+
+.gar-veh-card .veh-card-name {
+  text-transform: none;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 10px 4px 4px;
+}
+
+.veh-card.on .veh-card-name,
+.gar-veh-card.on .veh-card-name {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.72), 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.veh-specs-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  z-index: 4;
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  border: 1px solid rgba(111, 246, 255, 0.5);
+  background: rgba(8, 12, 20, 0.86);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.veh-specs-badge:hover {
+  background: rgba(0, 240, 255, 0.18);
+  border-color: var(--cyan);
+  transform: scale(1.06);
+}
+
+/* Blueprint Modal */
+.veh-modal-card {
+  max-width: 680px;
+  width: 92%;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #0d0e12;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(111, 246, 255, 0.15);
+  padding: 24px;
+  position: relative;
+}
+
+.veh-modal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.veh-modal-tab {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  padding: 7px 8px;
+  color: var(--dim);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.veh-modal-tab:hover {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.veh-modal-tab.on {
+  color: var(--white);
+  border-color: var(--cyan);
+  background: rgba(0, 240, 255, 0.14);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
+}
+
+.veh-img-container {
+  margin: 12px 0 16px;
+  background: #050608;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+
+.veh-ref-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+}
+
+.veh-img-caption {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+
+.veh-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.veh-spec-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-k {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+}
+
+.spec-v {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--white);
+  margin-top: 2px;
+}
+
+@media (max-width: 420px) {
+  .veh-card {
+    height: 56px;
+  }
+  .veh-card-name {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+  .veh-specs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .veh-card {
+    height: 52px;
+  }
+  .gar-veh-card {
+    height: 44px;
+  }
+}
+
+/* ============================================================
+   VEHICLE CLASS BADGE, GARAGE TUNING & HUD ABILITY PILL
+   ============================================================ */
+
+.veh-class-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgba(6, 10, 16, 0.72);
+  border-left: 2px solid var(--ability-accent, #00f0ff);
+}
+
+.veh-class-tag {
+  font-family: var(--font, "Rajdhani", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--ability-accent, #00f0ff);
+  white-space: nowrap;
+}
+
+.veh-class-perk {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: rgba(244, 244, 242, 0.78);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.garage-class-badge {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: rgba(8, 12, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid var(--ability-accent, #00f0ff);
+}
+
+.gcb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gcb-class {
+  font-family: var(--font, "Rajdhani", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ability-accent, #00f0ff);
+}
+
+.gcb-ability {
+  font-family: var(--mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.gcb-desc {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: rgba(244, 244, 242, 0.72);
+}
+
+.garage-tune {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tune-card {
+  background: rgba(8, 12, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tune-card.maxed {
+  border-color: rgba(0, 240, 255, 0.45);
+}
+
+.tune-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tune-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tune-title {
+  font-family: var(--font, "Rajdhani", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #ffffff;
+}
+
+.tune-val {
+  font-size: 10.5px;
+  color: #00f0ff;
+  letter-spacing: 0.06em;
+}
+
+.tune-desc {
+  font-size: 11px;
+  color: rgba(244, 244, 242, 0.65);
+}
+
+.tune-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 78px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 197, 49, 0.55);
+  background: rgba(255, 197, 49, 0.14);
+  color: #ffd34a;
+  font-family: var(--mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.tune-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 197, 49, 0.26);
+  border-color: #ffd34a;
+}
+
+.tune-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.tune-btn.maxed {
+  border-color: rgba(0, 240, 255, 0.5);
+  background: rgba(0, 240, 255, 0.14);
+  color: #00f0ff;
+  opacity: 1;
+}
+
+.tune-btn .coin {
+  width: 14px;
+  height: 14px;
+}
+
+.tune-pips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.tune-pip {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tune-pip.on {
+  background: linear-gradient(90deg, #00f0ff, #4be8cf);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+}
+
+/* In-game Signature Ability HUD Pill */
+.hud-ability {
+  position: fixed;
+  top: calc(18px + var(--safe-t, 0px));
+  right: calc(20px + var(--safe-r, 0px));
+  z-index: 12;
+  min-width: 172px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: rgba(8, 12, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid var(--ability-accent, #00f0ff);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.hud-ability.hidden {
+  display: none;
+}
+
+.hud-ability.ready,
+.hud-ability.toggleable {
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.hud-ability.active {
+  box-shadow: 0 0 22px var(--ability-accent, #00f0ff);
+  border-color: var(--ability-accent, #00f0ff);
+}
+
+/* Mid-run Dynamic Risk Contract HUD Card */
+.hud-contract {
+  position: fixed;
+  top: calc(74px + var(--safe-t, 0px));
+  right: calc(20px + var(--safe-r, 0px));
+  z-index: 12;
+  min-width: 210px;
+  max-width: 260px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: rgba(12, 16, 26, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 3px solid var(--contract-accent, #ffd34a);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.hud-contract.hidden {
+  display: none;
+}
+
+.hud-contract-title {
+  font-family: var(--font, "Rajdhani", sans-serif);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--contract-accent, #ffd34a);
+}
+
+.hud-contract-progress {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hud-contract-desc {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: rgba(235, 242, 255, 0.84);
+}
+
+.hud-contract .hud-ability-track i {
+  background: var(--contract-accent, #ffd34a);
+}
+
+.hud-ability.recharging {
+  opacity: 0.78;
+}
+
+.hud-ability-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hud-ability-name {
+  font-family: var(--font, "Rajdhani", sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.hud-ability-state {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ability-accent, #00f0ff);
+}
+
+.hud-ability-track {
+  margin-top: 5px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.hud-ability-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: var(--ability-accent, #00f0ff);
+  transition: transform 0.1s linear;
+}
+
+@media (max-width: 720px) {
+  .hud-ability {
+    top: auto;
+    bottom: calc(64px + var(--safe-b, 0px));
+    right: calc(14px + var(--safe-r, 0px));
+    min-width: 142px;
+    padding: 5px 8px;
+  }
+}
+
+/* Tactile Telemetry Cluster (Speedometer, Drift Charge & Shockwave Status) */
+.hud-telemetry {
+  position: fixed;
+  left: calc(20px + var(--safe-l, 0px));
+  bottom: calc(56px + var(--safe-b, 0px));
+  z-index: 12;
+  min-width: 162px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: rgba(8, 12, 20, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid #38bdf8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hud-telemetry.hidden {
+  display: none;
+}
+
+.hud-telemetry.boosting {
+  border-left-color: #00f0ff;
+}
+
+.hud-telemetry.sw-ready {
+  border-left-color: #d946ef;
+  box-shadow: 0 0 14px rgba(217, 70, 239, 0.28);
+}
+
+.hud-telemetry.sw-active {
+  border-color: #e879f9;
+  border-left-color: #e879f9;
+  box-shadow: 0 0 22px rgba(232, 121, 249, 0.45);
+}
+
+.hud-telemetry.drift-ready {
+  border-color: rgba(255, 211, 74, 0.7);
+}
+
+.hud-tel-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hud-tel-speed-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.hud-tel-speed {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.hud-tel-unit {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(220, 234, 255, 0.68);
+}
+
+.hud-tel-mode {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+}
+
+.hud-telemetry.sw-ready .hud-tel-mode,
+.hud-telemetry.sw-active .hud-tel-mode {
+  color: #f0abfc;
+}
+
+.hud-tel-drift-row {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-tel-drift-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(230, 238, 255, 0.78);
+}
+
+.hud-telemetry.drift-ready .hud-tel-drift-label {
+  color: #ffd34a;
+}
+
+.hud-tel-streak {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fb923c;
+}
+
+.hud-tel-streak.hidden {
+  display: none;
+}
+
+.hud-tel-track {
+  margin-top: 4px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.hud-tel-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: #38bdf8;
+  transition: transform 0.06s linear;
+}
+
+.hud-telemetry.drift-ready .hud-tel-track i {
+  background: #ffd34a;
+}
+
+@media (max-width: 720px) {
+  .hud-telemetry {
+    left: calc(14px + var(--safe-l, 0px));
+    bottom: calc(64px + var(--safe-b, 0px));
+    min-width: 132px;
+    padding: 5px 8px;
+  }
+  .hud-tel-speed {
+    font-size: 16px;
+  }
+}
+
+.hud-ability,
+.hud-contract,
+.hud-telemetry {
+  border-radius: 3px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.hud-tel-speed {
+  font-family: var(--font-display, "Orbitron", sans-serif);
+  font-style: italic;
+}
