@@ -1099,10 +1099,54 @@
     </div>
 
     <div id="loading" class="screen">
+      <div class="loading-backdrop" aria-hidden="true">
+        <div class="loading-grid"></div>
+        <div class="loading-glow"></div>
+      </div>
       <div class="loading-box">
-        <div class="loading-text" data-i18n="loading">LOADING TESLA-DASH…</div>
-        <div class="loading-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loading-fill"></i></div>
-        <div class="loading-pct mono" id="loading-pct">0%</div>
+        <div class="loading-emblem" aria-hidden="true">
+          <svg class="loading-ring-outer" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(0,240,255,0.22)" stroke-width="1.5" stroke-dasharray="10 6" />
+            <path d="M60 6 A54 54 0 0 1 112 46" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M60 114 A54 54 0 0 1 8 74" fill="none" stroke="#ff3b5c" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          <svg class="loading-ring-inner" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 5" />
+            <path d="M26 60 A34 34 0 0 1 60 26" fill="none" stroke="#ffd34a" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="loading-core-icon" viewBox="0 0 48 48">
+            <polygon points="24,6 40,38 29,34 24,42 19,34 8,38" fill="url(#loaderCoreGrad)" />
+            <defs>
+              <linearGradient id="loaderCoreGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00f0ff" />
+                <stop offset="55%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#ff3b5c" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="loading-brand">
+          <div class="loading-kicker mono">CYBER EDITION // ORBITAL TELEMETRY</div>
+          <div class="loading-title"><span>TESLA</span><span class="loading-slash">//</span><span class="loading-dash">DASH</span></div>
+          <div class="loading-text" data-i18n="loading">LOADING TESLA-DASH…</div>
+        </div>
+
+        <div class="loading-telemetry">
+          <div class="loading-meta-row">
+            <span id="loading-stage" class="loading-stage mono">BOOTING RENDER PIPELINE</span>
+            <span class="loading-pct mono" id="loading-pct">0%</span>
+          </div>
+          <div class="loading-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <i id="loading-fill"></i>
+          </div>
+          <div class="loading-subsystems mono" aria-hidden="true">
+            <span class="ls-pip lit" data-ls="0">WEBGL</span>
+            <span class="ls-pip" data-ls="1">PHYSICS</span>
+            <span class="ls-pip" data-ls="2">FLEET</span>
+            <span class="ls-pip" data-ls="3">SHADERS</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>

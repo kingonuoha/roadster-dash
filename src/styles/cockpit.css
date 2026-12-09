@@ -2311,3 +2311,259 @@ body.fx-braking #hud::after {
     display: none;
   }
 }
+
+/* ── Studio Ignition Preloader (#loading) ───────────────────────── */
+@keyframes loaderSpinCw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loaderSpinCcw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes loaderGridDrift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 48px, 0 0; }
+}
+
+@keyframes loaderCorePulse {
+  0%, 100% { transform: scale(0.96); filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.55)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 20px rgba(255, 59, 92, 0.72)); }
+}
+
+#loading {
+  background: radial-gradient(ellipse at 50% 42%, #0d1629 0%, #050811 58%, #020308 100%) !important;
+  overflow: hidden;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#loading.done {
+  opacity: 0 !important;
+  transform: scale(1.045);
+  pointer-events: none;
+}
+
+.loading-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.loading-grid {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -22%;
+  height: 68vh;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 240, 255, 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform-origin: center bottom;
+  transform: perspective(520px) rotateX(68deg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.88) 42%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.88) 42%, #000 100%);
+  animation: loaderGridDrift 1.4s linear infinite;
+}
+
+.loading-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(0, 240, 255, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 62% 54%, rgba(255, 45, 85, 0.11) 0%, transparent 42%);
+}
+
+#loading .loading-box {
+  position: relative;
+  z-index: 2;
+  width: min(440px, calc(100vw - 32px));
+  padding: 28px 26px 24px;
+  gap: 18px;
+  background: linear-gradient(160deg, rgba(11, 17, 32, 0.92) 0%, rgba(6, 9, 18, 0.96) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.44);
+  border-radius: 4px;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 34px rgba(0, 240, 255, 0.14);
+  animation:
+    asphaltModalIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    asphaltBorderTintCycle 4.6s ease-in-out infinite;
+}
+
+.loading-emblem {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+
+.loading-ring-outer,
+.loading-ring-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loading-ring-outer {
+  animation: loaderSpinCw 4.2s linear infinite;
+}
+
+.loading-ring-inner {
+  animation: loaderSpinCcw 2.8s linear infinite;
+}
+
+.loading-core-icon {
+  width: 38px;
+  height: 38px;
+  animation: loaderCorePulse 1.6s ease-in-out infinite;
+}
+
+.loading-brand {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.loading-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #00f0ff;
+}
+
+.loading-title {
+  font-family: var(--font-display, 'Orbitron', sans-serif);
+  font-size: clamp(24px, 5vw, 30px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(0, 240, 255, 0.28);
+}
+
+.loading-slash {
+  margin: 0 4px;
+  color: #ff3b5c;
+}
+
+.loading-dash {
+  color: #00f0ff;
+}
+
+#loading .loading-text {
+  font-family: var(--font, 'Chakra Petch', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: rgba(210, 228, 248, 0.68);
+  text-transform: uppercase;
+  animation: none;
+  margin-top: 2px;
+}
+
+.loading-telemetry {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loading-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.loading-stage {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(226, 238, 255, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#loading .loading-pct {
+  font-family: var(--font-display, 'Orbitron', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffd34a;
+  flex: none;
+}
+
+#loading .loading-bar {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.26);
+  border-radius: 2px;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  overflow: hidden;
+}
+
+#loading .loading-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(4, 7, 14, 0.45) 18px 20px);
+  pointer-events: none;
+}
+
+#loading #loading-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00f0ff 0%, #38bdf8 40%, #ffd34a 76%, #ff3b5c 100%);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.65);
+}
+
+.loading-subsystems {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ls-pip {
+  padding: 4px 4px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(180, 202, 228, 0.42);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  transition: color 200ms ease, border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+.ls-pip.lit {
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.11);
+  border-color: rgba(0, 240, 255, 0.56);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
+}
+
+.ls-pip.ready {
+  color: #ffd34a;
+  background: rgba(255, 211, 74, 0.12);
+  border-color: rgba(255, 211, 74, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-grid,
+  .loading-ring-outer,
+  .loading-ring-inner,
+  .loading-core-icon,
+  #loading .loading-box {
+    animation: none !important;
+  }
+}
