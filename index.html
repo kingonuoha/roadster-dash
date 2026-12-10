@@ -71,7 +71,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Orbitron:wght@700;800;900&family=Oxanium:wght@600;700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Orbitron:wght@700;800;900&family=Oxanium:wght@600;700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Orbitron:wght@700;800;900&family=Oxanium:wght@600;700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" /></noscript>
   <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
@@ -317,20 +318,20 @@
           <div class="vehicle-dock" role="group" aria-label="Select vehicle">
             <button type="button" id="veh-btn-roadster" class="veh-card on" data-veh="roadster" aria-pressed="true">
               <span class="veh-card-tier mono">HYPER</span>
-              <img src="/images/veh-roadster.png" alt="Tesla Roadster" loading="eager">
+              <img src="/images/veh-roadster.png" alt="Tesla Roadster" loading="lazy" decoding="async" fetchpriority="low">
               <span class="veh-card-name">ROADSTER</span>
             </button>
             <div class="veh-card-wrap">
               <button type="button" id="veh-btn-cybertruck" class="veh-card" data-veh="cybertruck" aria-pressed="false">
                 <span class="veh-card-tier mono">SIEGE</span>
-                <img src="/images/veh-cybertruck.png" alt="Tesla Cybertruck" loading="eager">
+                <img src="/images/veh-cybertruck.png" alt="Tesla Cybertruck" loading="lazy" decoding="async" fetchpriority="low">
                 <span class="veh-card-name">CYBERTRUCK</span>
               </button>
               <button id="veh-specs-btn" class="veh-specs-badge" type="button" title="3D Blueprint &amp; Fleet Specs" aria-label="Cybertruck 3D Blueprint and Fleet Specs"><svg class="specs-ico-svg" aria-hidden="true"><use href="#i-blueprint"/></svg></button>
             </div>
             <button type="button" id="veh-btn-robotaxi" class="veh-card" data-veh="robotaxi" aria-pressed="false">
               <span class="veh-card-tier mono">FSD</span>
-              <img src="/images/veh-robotaxi.png" alt="Tesla Robotaxi" loading="eager">
+              <img src="/images/veh-robotaxi.png" alt="Tesla Robotaxi" loading="lazy" decoding="async" fetchpriority="low">
               <span class="veh-card-name">ROBOTAXI</span>
             </button>
           </div>
@@ -976,15 +977,15 @@
         </div>
         <div id="garage-vehicles" class="garage-vehicles" role="radiogroup" aria-label="Select vehicle">
           <button type="button" id="gar-veh-roadster" class="gar-veh-card on" data-veh="roadster" role="radio" aria-checked="true">
-            <img src="/images/veh-roadster.png" alt="Tesla Roadster" loading="eager">
+            <img src="/images/veh-roadster.png" alt="Tesla Roadster" loading="lazy" decoding="async">
             <span class="veh-card-name">Roadster</span>
           </button>
           <button type="button" id="gar-veh-cybertruck" class="gar-veh-card" data-veh="cybertruck" role="radio" aria-checked="false">
-            <img src="/images/veh-cybertruck.png" alt="Tesla Cybertruck" loading="eager">
+            <img src="/images/veh-cybertruck.png" alt="Tesla Cybertruck" loading="lazy" decoding="async">
             <span class="veh-card-name">Cybertruck</span>
           </button>
           <button type="button" id="gar-veh-robotaxi" class="gar-veh-card" data-veh="robotaxi" role="radio" aria-checked="false">
-            <img src="/images/veh-robotaxi.png" alt="Tesla Robotaxi" loading="eager">
+            <img src="/images/veh-robotaxi.png" alt="Tesla Robotaxi" loading="lazy" decoding="async">
             <span class="veh-card-name">Robotaxi</span>
           </button>
         </div>
@@ -1166,7 +1167,7 @@
         </div>
         <div class="veh-modal-body">
           <div class="veh-img-container">
-            <img id="veh-modal-img" src="/images/cybertruck_ref.jpg" alt="Tesla Cybertruck 4-View Reference Sheet" class="veh-ref-img" />
+            <img id="veh-modal-img" src="/images/cybertruck_ref.jpg" alt="Tesla Cybertruck 4-View Reference Sheet" class="veh-ref-img" loading="lazy" decoding="async" />
             <div id="veh-modal-caption" class="veh-img-caption">PROCEDURAL THREE.JS REPLICATION // 4-VIEW ORTHOGRAPHIC BLUEPRINT</div>
           </div>
           <div id="veh-specs-grid" class="veh-specs-grid">

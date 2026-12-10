@@ -16,6 +16,9 @@ async function bootstrap(): Promise<void> {
   document.body.classList.toggle('local-mode', !isCloudAuthMode());
 
   initLoadingScreen();
+  window.__loading?.(0.28);
+  const runtimePromise = import('./engine/coreRuntime.js');
+
   initImmersiveFeedback();
   initVehicleDock();
   initSpecModal();
@@ -23,8 +26,9 @@ async function bootstrap(): Promise<void> {
   initCockpitControls();
   registerServiceWorker();
 
-  window.__loading?.(0.35);
-  await import('./engine/coreRuntime.js');
+  window.__loading?.(0.52);
+  await runtimePromise;
+  window.__loading?.(0.86);
   gameStore.setPhase('menu');
 }
 

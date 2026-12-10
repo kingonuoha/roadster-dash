@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import {
   AuthError,
@@ -15,6 +16,7 @@ const PORT = Number(process.env.PORT || process.argv[2] || 3001);
 const DIST_DIR = path.join(__dirname, 'dist');
 const DATA_DIR = path.join(__dirname, 'server-data');
 const MAX_JSON_BYTES = 16 * 1024;
+const gzipCache = new Map();
 
 const authStore = new StoryAuthStore({ dataDir: DATA_DIR });
 
@@ -193,13 +195,30 @@ const server = http.createServer((req, res) => {
   const ext = path.extname(resolved).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
   const isImmutableAsset = reqPath.startsWith('/assets/');
+  const compressible = /\.(html|js|mjs|css|json|webmanifest|svg)$/.test(ext);
+  const acceptsGzip = compressible && /\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''));
 
-  res.writeHead(200, {
+  const headers = {
     'Content-Type': contentType,
     'Access-Control-Allow-Origin': '*',
     'Cache-Control': isImmutableAsset ? 'public, max-age=31536000, immutable' : 'no-cache'
-  });
+  };
 
+  if (acceptsGzip) {
+    let gz = isImmutableAsset ? gzipCache.get(resolved) : null;
+    if (!gz) {
+      gz = zlib.gzipSync(fs.readFileSync(resolved), { level: 6 });
+      if (isImmutableAsset) gzipCache.set(resolved, gz);
+    }
+    headers['Content-Encoding'] = 'gzip';
+    headers['Vary'] = 'Accept-Encoding';
+    headers['Content-Length'] = String(gz.length);
+    res.writeHead(200, headers);
+    res.end(gz);
+    return;
+  }
+
+  res.writeHead(200, headers);
   fs.createReadStream(resolved).pipe(res);
 });
 

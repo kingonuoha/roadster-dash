@@ -62,11 +62,11 @@ export function initLoadingScreen(): void {
     const elapsed = (now - start) / 1000;
     const goal = Math.max(
       target,
-      0.85 * (1 - Math.exp(-elapsed / 1.6)),
-      Math.min(0.85, files * 0.03)
+      0.88 * (1 - Math.exp(-elapsed / 0.85)),
+      Math.min(0.88, files * 0.04)
     );
-    shown += (goal - shown) * (done ? 0.35 : 0.12);
-    if (done && goal - shown < 0.004) shown = 1;
+    shown = Math.max(shown, shown + (goal - shown) * (done ? 0.65 : 0.22));
+    if (done && 1 - shown < 0.02) shown = 1;
     paint(shown);
     if (shown < 1) requestAnimationFrame(tick);
   };
@@ -80,8 +80,9 @@ export function initLoadingScreen(): void {
   window.__loadingDone = (hide: () => void) => {
     target = 1;
     done = true;
-    paint(Math.max(shown, 0.98));
+    shown = 1;
+    paint(1);
     screen.classList.add('done');
-    setTimeout(hide, 420);
+    setTimeout(hide, 150);
   };
 }
